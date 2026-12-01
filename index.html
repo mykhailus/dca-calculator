@@ -3,10 +3,82 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dollar-cost averaging calculator for historical price CSV files." />
     <title>DCA Calculator</title>
   </head>
   <body>
-    <div id="app">DCA Calculator: the interface is coming in a later change.</div>
+    <main class="page">
+      <header class="intro">
+        <h1>DCA calculator</h1>
+        <p>See what buying a fixed amount on a schedule would have returned, using a price history CSV you upload. Everything runs in your browser; the file isn't sent anywhere.</p>
+      </header>
+
+      <form id="dca-form" class="panel" novalidate>
+        <div class="field field-file">
+          <label for="csv">Price history (CSV)</label>
+          <input id="csv" name="csv" type="file" accept=".csv,text/csv,text/plain" />
+          <p id="file-status" class="hint" aria-live="polite">Needs a date column and a close price column.</p>
+          <ul id="file-notes" class="notes" hidden></ul>
+        </div>
+
+        <fieldset id="plan" class="plan" disabled>
+          <legend class="visually-hidden">Plan</legend>
+          <div class="field">
+            <label for="amount">Amount per buy</label>
+            <input id="amount" name="amount" type="number" inputmode="decimal" min="0" step="any" value="100" required />
+            <p class="error" data-error-for="amount"></p>
+          </div>
+          <div class="field">
+            <label for="frequency">How often</label>
+            <select id="frequency" name="frequency">
+              <option value="daily">Daily (every trading day)</option>
+              <option value="weekly" selected>Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+            <p class="error" data-error-for="frequency"></p>
+          </div>
+          <div class="field">
+            <label for="startDate">From</label>
+            <input id="startDate" name="startDate" type="date" required />
+            <p class="error" data-error-for="startDate"></p>
+          </div>
+          <div class="field">
+            <label for="endDate">To</label>
+            <input id="endDate" name="endDate" type="date" required />
+            <p class="error" data-error-for="endDate"></p>
+          </div>
+        </fieldset>
+      </form>
+
+      <section id="results" class="results" hidden aria-live="polite">
+        <h2 class="visually-hidden">Results</h2>
+        <dl id="summary" class="summary"></dl>
+        <p id="summary-note" class="hint"></p>
+
+        <figure class="panel chart-panel">
+          <figcaption class="chart-head">
+            <span class="chart-title">Portfolio value vs amount invested</span>
+            <span class="legend" aria-hidden="true">
+              <span class="key"><i class="swatch swatch-value"></i>Portfolio value</span>
+              <span class="key"><i class="swatch swatch-invested"></i>Amount invested</span>
+            </span>
+          </figcaption>
+          <div id="chart" class="chart"></div>
+        </figure>
+
+        <details class="panel buys">
+          <summary id="buys-summary">Every buy</summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Date</th><th scope="col">Price</th><th scope="col">Amount</th><th scope="col">Units</th></tr>
+              </thead>
+              <tbody id="buys-body"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
