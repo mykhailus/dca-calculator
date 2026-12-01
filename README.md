@@ -62,3 +62,18 @@ number. Guesses are listed in `notes`. The whole file is rejected with a
 `PriceCsvError` only when nothing usable is left or a choice is ambiguous; the
 message says which option (`dateColumn`, `priceColumn`, `dateOrder`,
 `decimalMark`) settles it.
+
+## Web page
+
+`index.html` + `src/main.ts` is the calculator page: upload a price CSV, set the
+amount per buy, frequency and date range, and it shows a summary (total
+invested, portfolio value, return, average cost), a chart of portfolio value
+against amount invested, and a table of every buy. It recalculates as you type
+and runs entirely in the browser. The pure pieces behind it live in `src/ui/`
+(`series.ts`, `form.ts`, `chart.ts`, `format.ts`) and are unit-tested.
+
+## Deploy
+
+`.github/workflows/deploy.yml` builds the site and publishes `dist/` to GitHub
+Pages on every push to `main` (or by hand from the Actions tab). One-time setup:
+**Settings → Pages → Build and deployment → Source: GitHub Actions**.
